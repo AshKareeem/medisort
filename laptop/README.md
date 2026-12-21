@@ -40,7 +40,7 @@ default=ash
 Then the same ROS apt setup as `pi/setup_pi.sh` steps 1-2, and:
 
 ```bash
-sudo apt-get install -y ros-jazzy-desktop ros-dev-tools ros-jazzy-ros-gz ros-jazzy-rqt-image-view ros-jazzy-image-publisher ros-jazzy-v4l2-camera \
+sudo apt-get install -y ros-jazzy-desktop ros-dev-tools ros-jazzy-ros-gz ros-jazzy-rqt-image-view ros-jazzy-image-publisher ros-jazzy-v4l2-camera ros-jazzy-compressed-image-transport \
   ros-jazzy-joint-state-publisher-gui ros-jazzy-xacro \
   python3-opencv python3-yaml python3-pil python3-pytest python3-pip
 sudo rosdep init && rosdep update

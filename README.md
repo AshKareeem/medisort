@@ -66,16 +66,16 @@ With a USB webcam:
 ros2 launch medisort reader.launch.py device:=/dev/video0 today:=2026-12-29
 ```
 
-Watch from any machine on the same network with `ROS_DOMAIN_ID=42`:
+Watch from any machine on the same network with `ROS_DOMAIN_ID=42`. Never view the raw `/wrist_cam/image` over Wi-Fi: each frame is 2.7 MB and it slows the Pi to a crawl. The node sends a JPEG copy for viewing.
 
 ```bash
 ros2 topic echo /wrist_cam/bin                     # A, B or C for each code read
-ros2 run rqt_image_view rqt_image_view /wrist_cam/image_annotated
+ros2 run rqt_image_view rqt_image_view   # pick /wrist_cam/image_annotated/compressed in the list
 ```
 
 | Node | Subscribes | Publishes |
 |---|---|---|
-| `code_reader` | `image` | `bin` (std_msgs/String), `image_annotated` |
+| `code_reader` | `image` | `bin` (std_msgs/String), `image_annotated/compressed` (JPEG) |
 
 ## Labels
 
