@@ -34,7 +34,8 @@ sudo apt-get update
 sudo apt-get full-upgrade -y
 
 echo "== 3. ROS 2 Jazzy (base, no GUI) and build tools"
-sudo apt-get install -y ros-jazzy-ros-base ros-dev-tools
+sudo apt-get install -y ros-jazzy-ros-base ros-dev-tools \
+  ros-jazzy-cv-bridge ros-jazzy-image-publisher ros-jazzy-v4l2-camera
 [ -f /etc/ros/rosdep/sources.list.d/20-default.list ] || sudo rosdep init
 rosdep update
 

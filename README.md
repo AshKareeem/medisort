@@ -45,6 +45,38 @@ python -m medisort.scan_demo config/recall_list.yaml 0 2026-12-29
 
 In the demo, hold a printed label in front of the webcam. The last argument pretends today is the day of the final; leave it out to use the real date. Press `q` to quit.
 
+## Run with ROS 2 (Pi or laptop WSL)
+
+Build once, and again after every change:
+
+```bash
+cd ~/ros2_ws/src && git clone git@github.com:AshKareeem/medisort.git   # first time only
+cd ~/ros2_ws && colcon build --symlink-install && source install/setup.bash
+```
+
+Test without a camera. This publishes a still photo of box 6 (a recalled batch) twice a second:
+
+```bash
+ros2 launch medisort reader_test.launch.py
+```
+
+With a USB webcam:
+
+```bash
+ros2 launch medisort reader.launch.py device:=/dev/video0 today:=2026-12-29
+```
+
+Watch from any machine on the same network with `ROS_DOMAIN_ID=42`:
+
+```bash
+ros2 topic echo /wrist_cam/bin                     # A, B or C for each code read
+ros2 run rqt_image_view rqt_image_view /wrist_cam/image_annotated
+```
+
+| Node | Subscribes | Publishes |
+|---|---|---|
+| `code_reader` | `image` | `bin` (std_msgs/String), `image_annotated` |
+
 ## Labels
 
 Each label is 51 × 22 mm, so it fits lengthwise on the narrowest box (25 mm). Each code module is 0.76 mm. At the scan pose the wrist camera is 200 mm away, so at 1280 × 720 a module covers about 4 pixels.
