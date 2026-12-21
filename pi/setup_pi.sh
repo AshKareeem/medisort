@@ -8,7 +8,17 @@ source /etc/os-release
 [ "$VERSION_CODENAME" = "noble" ] || { echo "Needs Ubuntu 24.04 (noble), found $VERSION_CODENAME"; exit 1; }
 [ "$(uname -m)" = "aarch64" ] || { echo "Needs 64-bit (aarch64), found $(uname -m)"; exit 1; }
 
-echo "== 1. Locale and base tools"
+echo "== 1. Ubuntu updates source, locale and base tools"
+# Some Pi images ship without noble-updates; ROS 2 packages need libraries from it.
+if ! grep -rqs 'noble-updates' /etc/apt/sources.list /etc/apt/sources.list.d/; then
+  sudo tee /etc/apt/sources.list.d/ubuntu-updates.sources >/dev/null <<'SRC'
+Types: deb
+URIs: http://ports.ubuntu.com/ubuntu-ports/
+Suites: noble-updates
+Components: main restricted universe multiverse
+Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+SRC
+fi
 sudo apt-get update
 sudo apt-get install -y locales software-properties-common curl git
 sudo locale-gen en_US en_US.UTF-8
