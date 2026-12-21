@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- MediSort: keep each UDP packet under one Wi-Fi frame (1500 bytes), because
+     large packets get lost between the Pi and the laptop's WSL. Without this,
+     60 KB messages (camera images) from the Pi never reached the laptop. -->
+<dds xmlns="http://www.eprosima.com">
+  <profiles>
+    <transport_descriptors>
+      <transport_descriptor>
+        <transport_id>medisort_udp</transport_id>
+        <type>UDPv4</type>
+        <maxMessageSize>1400</maxMessageSize>
+      </transport_descriptor>
+      <transport_descriptor>
+        <transport_id>medisort_shm</transport_id>
+        <type>SHM</type>
+      </transport_descriptor>
+    </transport_descriptors>
+    <participant profile_name="medisort_participant" is_default_profile="true">
+      <rtps>
+        <useBuiltinTransports>false</useBuiltinTransports>
+        <userTransports>
+          <transport_id>medisort_shm</transport_id>
+          <transport_id>medisort_udp</transport_id>
+        </userTransports>
+      </rtps>
+    </participant>
+  </profiles>
+</dds>

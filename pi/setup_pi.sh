@@ -57,11 +57,15 @@ for g in i2c dialout video gpio; do
 done
 
 echo "== 6. ROS environment in every new shell"
+# Small UDP packets so large messages reach the laptop (see fastdds_medisort.xml).
+mkdir -p ~/.ros
+cp "$(dirname "$0")/fastdds_medisort.xml" ~/.ros/fastdds_medisort.xml
 # ROS_DOMAIN_ID keeps our topics apart from other teams' robots on the same Wi-Fi.
 grep -q 'medisort ROS setup' ~/.bashrc || cat >> ~/.bashrc <<'RC'
 # medisort ROS setup
 source /opt/ros/jazzy/setup.bash
 export ROS_DOMAIN_ID=42
+export FASTRTPS_DEFAULT_PROFILES_FILE=~/.ros/fastdds_medisort.xml
 [ -f ~/ros2_ws/install/setup.bash ] && source ~/ros2_ws/install/setup.bash
 RC
 mkdir -p ~/ros2_ws/src

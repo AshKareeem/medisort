@@ -48,7 +48,13 @@ pip3 install --user --break-system-packages "zxing-cpp>=2.3"
 mkdir -p ~/ros2_ws/src
 ```
 
-Add the same `~/.bashrc` block as `pi/setup_pi.sh` step 6 (`ROS_DOMAIN_ID=42`).
+Copy `pi/fastdds_medisort.xml` to `~/.ros/`, and add the same `~/.bashrc` block as `pi/setup_pi.sh` step 6 (`ROS_DOMAIN_ID=42`, `FASTRTPS_DEFAULT_PROFILES_FILE`). Both machines need the same profile, or large messages such as camera images get lost on the way.
+
+Use the NVIDIA card for RViz and Gazebo (without this, WSL renders in software):
+
+```bash
+echo 'export GALLIUM_DRIVER=d3d12 MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA' >> ~/.bashrc
+```
 
 ## 4. Check
 
