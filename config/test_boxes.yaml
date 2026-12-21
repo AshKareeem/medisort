@@ -1,0 +1,26 @@
+# The 20 boxes the team brings to the final, and the bin each must reach on
+# 29 Dec 2026. labels.py prints a GS1 DataMatrix label for each one.
+# GTINs use the GS1 prefix 952, which GS1 reserves for demonstrations, so they
+# can never match a real product.
+# Expiry is YYMMDD; DD = 00 means the last day of that month.
+boxes:
+  - {id: 1,  name: Paracetamol 500 mg, gtin: "09520000000011", batch: P2401, expiry: "250600", bin: A}
+  - {id: 2,  name: Paracetamol 500 mg, gtin: "09520000000011", batch: P2507, expiry: "261100", bin: A}
+  - {id: 3,  name: Paracetamol 500 mg, gtin: "09520000000011", batch: P2611, expiry: "261200", bin: C}
+  - {id: 4,  name: Paracetamol 500 mg, gtin: "09520000000011", batch: P2702, expiry: "280300", bin: C}
+  - {id: 5,  name: Amoxicillin 250 mg, gtin: "09520000000028", batch: AX-1187, expiry: "251031", bin: A}
+  - {id: 6,  name: Amoxicillin 250 mg, gtin: "09520000000028", batch: AX-1342, expiry: "271130", bin: B}
+  - {id: 7,  name: Amoxicillin 250 mg, gtin: "09520000000028", batch: AX-1342, expiry: "271130", bin: B}
+  - {id: 8,  name: Amoxicillin 250 mg, gtin: "09520000000028", batch: AX-1405, expiry: "280228", bin: C}
+  - {id: 9,  name: Ibuprofen 400 mg,   gtin: "09520000000035", batch: IB7731, expiry: "260800", bin: A}
+  - {id: 10, name: Ibuprofen 400 mg,   gtin: "09520000000035", batch: IB7790, expiry: "270900", bin: B}
+  - {id: 11, name: Ibuprofen 400 mg,   gtin: "09520000000035", batch: IB7812, expiry: "280100", bin: C}
+  - {id: 12, name: Ibuprofen 400 mg,   gtin: "09520000000035", batch: IB7790, expiry: "260500", bin: A}
+  - {id: 13, name: Omeprazole 20 mg,   gtin: "09520000000042", batch: OM20-55, expiry: "240900", bin: A}
+  - {id: 14, name: Omeprazole 20 mg,   gtin: "09520000000042", batch: OM20-61, expiry: "271000", bin: B}
+  - {id: 15, name: Omeprazole 20 mg,   gtin: "09520000000042", batch: OM20-63, expiry: "290400", bin: C}
+  - {id: 16, name: Omeprazole 20 mg,   gtin: "09520000000042", batch: OM20-61, expiry: "271000", bin: B}
+  - {id: 17, name: Cetirizine 10 mg,   gtin: "09520000000059", batch: CZ0912, expiry: "261228", bin: A}
+  - {id: 18, name: Cetirizine 10 mg,   gtin: "09520000000059", batch: CZ0977, expiry: "280600", bin: B}
+  - {id: 19, name: Cetirizine 10 mg,   gtin: "09520000000059", batch: CZ1003, expiry: "270700", bin: C}
+  - {id: 20, name: Cetirizine 10 mg,   gtin: "09520000000059", batch: CZ1010, expiry: "261229", bin: C}

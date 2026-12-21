@@ -1,0 +1,7 @@
+# Recalled batches. A box whose GTIN and batch match an entry goes to bin B,
+# unless it has already expired (then bin A).
+recalled:
+  - {gtin: "09520000000028", batch: AX-1342}
+  - {gtin: "09520000000035", batch: IB7790}
+  - {gtin: "09520000000042", batch: OM20-61}
+  - {gtin: "09520000000059", batch: CZ0977}
